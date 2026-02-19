@@ -1,0 +1,26 @@
+# docker-compose.yml - VERSÃO SIMPLIFICADA PARA COMEÇAR
+version: '3.8'
+
+services:
+  # 1. Banco de dados (usando o script original)
+  database:
+    image: mysql:8.0
+    container_name: toshiro-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: toshiro_db
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+
+  # 2. Aplicação PHP (baseada no original)
+  frontend:
+    build: ./frontend
+    container_name: toshiro-app
+    ports:
+      - "8080:80"
+    depends_on:
+      - database
+    volumes:
+      - ./frontend:/var/www/html  # Editar código sem rebuild
